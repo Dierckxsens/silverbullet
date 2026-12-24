@@ -194,6 +194,15 @@ config.define("fonts", {
 config.set("fonts.available.ia-writer-mono", {
   name = "iA Writer Mono", family = "'iA-Mono', Menlo, monospace", kind = "mono", license = "OFL-1.1",
 })
+config.set("fonts.available.dm-sans", {
+  name = "DM Sans", family = "'DM Sans', system-ui, sans-serif", kind = "sans", license = "OFL-1.1",
+})
+config.set("fonts.available.dm-mono", {
+  name = "DM Mono", family = "'DM Mono', Menlo, monospace", kind = "mono", license = "OFL-1.1",
+})
+config.set("fonts.available.cormorant-garamond", {
+  name = "Cormorant Garamond", family = "'Cormorant Garamond', Georgia, serif", kind = "serif", license = "OFL-1.1",
+})
 config.set("fonts.available.inter", {
   name = "Inter", family = "Inter, system-ui, sans-serif", kind = "sans", license = "OFL-1.1",
 })

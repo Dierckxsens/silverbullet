@@ -50,7 +50,7 @@ Set these as environment variables:
 | `SB_NAME` | The site’s name | `SilverBullet` |
 | `SB_INDEX_PAGE` | The page visitors land on, see [[Index Page]] | `index` |
 | `SB_DESCRIPTION` | The description search engines and link previews show | `Powerful and programmable note taking app` |
-| `SB_THEME_COLOR` | The browser’s theme color | `#fcfcfd` |
+| `SB_THEME_COLOR` | The browser’s theme color | `#f2ede4` |
 | `SB_HEAD_HTML` | HTML added to the `<head>` of every page | none |
 | `SB_SPACE_IGNORE` | Files to leave out of the site’s file list, as gitignore-style patterns | none |
 | `SB_URL_PREFIX` | A path to serve the site under, such as `/docs` (`docs/` works too) | `/` |

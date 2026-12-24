@@ -64,10 +64,12 @@ export function isLocalVariable(name: string): boolean {
   return false;
 }
 
-/** The theme variables the bundled stylesheets declare: theme.scss. */
+/** The theme variables the bundled stylesheets declare: theme.scss and its Lumina layer. */
 export function bundledThemeVariables(): Set<string> {
-  return declaredVariables(
-    readFileSync(path.join(stylesDir, "theme.scss"), "utf8"),
+  return new Set(
+    ["theme.scss", "_lumina.scss"].flatMap((file) => [
+      ...declaredVariables(readFileSync(path.join(stylesDir, file), "utf8")),
+    ]),
   );
 }
 

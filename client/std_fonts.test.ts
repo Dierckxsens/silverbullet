@@ -20,6 +20,9 @@ async function stdConfig(extraLua = "") {
 test("Std registers the built-in fonts, with no font setting defaulted, so a theme can suggest", async () => {
   const config = await stdConfig();
   expect(Object.keys(config.get("fonts.available", {})).sort()).toEqual([
+    "cormorant-garamond",
+    "dm-mono",
+    "dm-sans",
     "ia-writer-mono",
     "inter",
     "lora",

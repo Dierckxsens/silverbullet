@@ -1,6 +1,7 @@
 /* Standalone bundle for iframe panels: tokens + components only. */
 @use "theme";
 @use "components";
+@use "lumina";
 
 /* Give panel iframes the same base font + size as Core (the iframe is a
    separate document with no inherited typography), so all panel text and the

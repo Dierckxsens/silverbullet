@@ -80,7 +80,7 @@ mod test_support {
             version: "test-version".into(),
             host_url_prefix: String::new(),
             additional_head_html: String::new(),
-            theme_color: "#fcfcfd".into(),
+            theme_color: "#f2ede4".into(),
             space_description: "Powerful and programmable note taking app".into(),
             authorizer: None,
             anonymous_readable: false,

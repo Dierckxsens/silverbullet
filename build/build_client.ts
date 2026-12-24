@@ -152,6 +152,10 @@ async function copyAssets(dist: string) {
   );
   await cp("client/images/logo.png", `${dist}/logo.png`);
   await cp("client/images/logo-dock.png", `${dist}/logo-dock.png`);
+  await cp(
+    "client/images/logo-dock-maskable.png",
+    `${dist}/logo-dock-maskable.png`,
+  );
   // Avoid loading the 405 KB original for a ~26 CSS px wordmark.
   await cp("client/images/logo-dock-96x96.png", `${dist}/logo-dock-96x96.png`);
 

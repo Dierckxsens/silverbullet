@@ -79,6 +79,8 @@ struct ManifestIcon {
     #[serde(rename = "type")]
     icon_type: String,
     sizes: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    purpose: Option<&'static str>,
 }
 
 #[derive(serde::Serialize)]
@@ -135,11 +137,20 @@ pub async fn handle_manifest(
     let manifest = Manifest {
         short_name: state.boot_config.space_name.clone(),
         name: state.boot_config.space_name.clone(),
-        icons: vec![ManifestIcon {
-            src: format!("{prefix}/.client/logo-dock.png"),
-            icon_type: "image/png".to_string(),
-            sizes: "512x512".to_string(),
-        }],
+        icons: vec![
+            ManifestIcon {
+                src: format!("{prefix}/.client/logo-dock.png"),
+                icon_type: "image/png".to_string(),
+                sizes: "512x512".to_string(),
+                purpose: None,
+            },
+            ManifestIcon {
+                src: format!("{prefix}/.client/logo-dock-maskable.png"),
+                icon_type: "image/png".to_string(),
+                sizes: "512x512".to_string(),
+                purpose: Some("maskable"),
+            },
+        ],
         capture_links: "new-client".to_string(),
         start_url: format!("{prefix}/#boot"),
         display: "standalone".to_string(),
@@ -332,7 +343,9 @@ mod tests {
         assert_eq!(v["display"], "standalone");
         assert_eq!(v["icons"][0]["src"], "/.client/logo-dock.png");
         assert_eq!(v["icons"][0]["type"], "image/png");
-        assert_eq!(v["theme_color"], "#fcfcfd");
+        assert_eq!(v["icons"][1]["src"], "/.client/logo-dock-maskable.png");
+        assert_eq!(v["icons"][1]["purpose"], "maskable");
+        assert_eq!(v["theme_color"], "#f2ede4");
         assert!(v.get("share_target").is_none());
     }
 
